@@ -1,69 +1,55 @@
 # Rinal Trans
 
-[English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
-
----
+[English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 
 ## English
 
-### Overview
+Rinal Trans is a static car rental website and fleet catalog for RINAL TRANS, serving Surabaya, Sidoarjo, Juanda Airport, and nearby cities. It uses plain HTML, CSS, and JavaScript with no build step, sending booking requests straight to WhatsApp.
 
-**Rinal Trans** is a static service showcase and fleet catalog website for the **RINAL TRANS** car rental service (serving Surabaya, Sidoarjo, Juanda Airport, and surrounding areas). Built with pure **HTML, CSS, and vanilla JavaScript** with **zero framework or build step**, featuring one-click booking directly via WhatsApp.
+Live site: https://rinaltrans.vercel.app/
 
-**Live Website:** https://rinaltrans.vercel.app/
+### Features
 
-### Key Features
+- Searchable catalog of 11 vehicles (All New Avanza, Innova Reborn, Innova Venturer, Fortuner VRZ, Pajero Sport, Innova Zenix, Innova Zenix Q Hybrid Modellista, Toyota Alphard, Hiace Commuter, Hiace Premio, and Hiace Premio Luxury) showing passenger capacity, daily rates or best price labels, and live search filtering via `#searchInput`.
+- Automatic WhatsApp booking links on every vehicle card and floating WhatsApp button that fill in the car name and rate before opening chat.
+- Dark and light theme toggle that updates page colors and swaps each vehicle photo between `imgDark` and `imgLight` assets so cars stay readable against the background.
+- Service highlights (Car with Driver, Airport Shuttle, 24/7 Support), About section, testimonials, FAQ accordion, scroll reveal animations (`IntersectionObserver`), auto hiding navbar, starfield background, and a circular scroll progress button back to the top.
 
-- **11-Vehicle Fleet Catalog & Instant Search:** Displays available vehicles (*All New Avanza, Innova Reborn, Innova Venturer, Fortuner VRZ, Pajero Sport, Innova Zenix, Innova Zenix Q Hybrid Modellista, Toyota Alphard, Hiace Commuter, Hiace Premio, Hiace Premio Luxury*) with passenger capacity, daily rates / *best price* labels, and real-time search (`#searchInput`).
-- **Pre-Filled WhatsApp Booking:** Every fleet card button and floating WhatsApp button opens a chat with a pre-filled message containing the selected car name and price.
-- **Dynamic Dark / Light Theme (`imgDark` ↔ `imgLight`):** Toggling themes updates not only the color palette, but also swaps each car's photo asset to match the dark or light background.
-- **Interactive Landing Experience:** Includes Hero, Services (*Car + Driver, Airport Shuttle, 24/7 Support*), About Us, Testimonials, expandable FAQ accordion, `IntersectionObserver` scroll-reveal animations, auto-hiding navbar, starfield background effect, and circular-progress scroll-to-top button.
-
-### Project Structure
+### Project layout
 
 ```text
-├── index.html      # Page sections (Home, About, Fleet, Testimonials, FAQ, Contact)
-├── style.css       # Responsive layout, dark/light theme tokens, animations & fleet cards
-├── script.js       # Fleet data (armadaData), search, theme+image switcher, FAQ & WA redirect
-├── car/            # 22 vehicle photos (1.png–22.png) paired for dark and light modes
-└── img/            # Supporting service and branding images
+├── index.html      # Home, About, Fleet, Testimonials, FAQ, and Contact sections
+├── style.css       # Responsive styles, theme colors, animations, and fleet cards
+├── script.js       # Fleet data (armadaData), search, theme photo swap, FAQ, WhatsApp links
+├── car/            # 22 car photos (1.png to 22.png) for dark and light themes
+└── img/            # Supporting service and brand images
 ```
 
-### Local Run & Customization
+### Local run and edits
 
-Open `index.html` directly in a browser or start a local static server:
+Open `index.html` in any browser, or run a local static server:
 
 ```sh
 python -m http.server 8080
 ```
 
-- **Edit Fleet / Pricing:** Update the `armadaData` array in `script.js` (`name`, `price`, `capacityText`, `imgDark`, `imgLight`).
-- **Edit WhatsApp Number:** Update `nomorWA` inside `pesanWhatsApp` in `script.js` and the `https://wa.me/...` links in `index.html`.
+To edit the vehicles or rates, update `armadaData` in `script.js` (`name`, `price`, `capacityText`, `imgDark`, `imgLight`). To change the destination WhatsApp number, update `nomorWA` in `pesanWhatsApp` inside `script.js` and the `https://wa.me/...` links in `index.html`.
 
 ---
 
 ## Bahasa Indonesia
 
-### Gambaran Umum
+Rinal Trans adalah website profil layanan dan katalog armada sewa mobil untuk RINAL TRANS yang melayani Surabaya, Sidoarjo, Bandara Juanda, dan sekitarnya. Situs ini dibuat dengan HTML, CSS, dan JavaScript tanpa framework atau proses build, dengan pemesanan langsung lewat WhatsApp.
 
-Website informasi layanan dan katalog armada sewa mobil **RINAL TRANS** (melayani area Surabaya, Sidoarjo, Bandara Juanda, dan sekitarnya). Dibangun murni dengan **HTML, CSS, dan JavaScript tanpa framework maupun langkah build**, dengan pemesanan langsung terhubung ke WhatsApp.
+Alamat situs: https://rinaltrans.vercel.app/
 
-**Live Website:** https://rinaltrans.vercel.app/
+### Fitur utama
 
-### Fitur Utama
+- Katalog 11 armada dengan pencarian langsung lewat `#searchInput`, mencakup All New Avanza, Innova Reborn, Innova Venturer, Fortuner VRZ, Pajero Sport, Innova Zenix, Innova Zenix Q Hybrid Modellista, Toyota Alphard, Hiace Commuter, Hiace Premio, dan Hiace Premio Luxury lengkap dengan kapasitas penumpang dan tarif harian.
+- Pemesanan otomatis ke WhatsApp dari setiap kartu mobil dan tombol WhatsApp mengambang, dengan isi pesan yang sudah mencantumkan nama kendaraan serta tarifnya.
+- Pengaturan tema gelap dan terang yang juga menukar foto tiap mobil antara `imgDark` dan `imgLight` agar tetap kontras dengan latar halaman.
+- Bagian layanan (Mobil dengan Driver, Antar Jemput Bandara, Layanan 24/7), Tentang Kami, testimoni, tanya jawab (FAQ) model akordeon, animasi masuk saat digulir (`IntersectionObserver`), navbar yang bersembunyi otomatis saat idle, latar efek bintang, dan tombol kembali ke atas dengan cincin progres gulir.
 
-- **Katalog 11 Armada & Pencarian Real-Time:** Menampilkan pilihan kendaraan (*All New Avanza, Innova Reborn, Innova Venturer, Fortuner VRZ, Pajero Sport, Innova Zenix, Innova Zenix Q Hybrid Modellista, Toyota Alphard, Hiace Commuter, Hiace Premio, Hiace Premio Luxury*) beserta kapasitas penumpang, harga harian / *best price*, dan kotak pencarian instan.
-- **Pemesanan Otomatis via WhatsApp:** Setiap tombol pesan pada kartu armada dan tombol *floating WhatsApp* otomatis membuka chat WhatsApp dengan template pesan yang sudah mencantumkan nama mobil dan tarifnya.
-- **Tema Gelap & Terang Dinamis (`Dark / Light Mode`):** Penggantian tema tidak hanya mengubah skema warna halaman, tetapi juga otomatis menukar foto masing-masing kendaraan (`imgDark` ↔ `imgLight`) agar tetap selaras dengan latar.
-- **Halaman Lengkap & Interaktif:** Bagian Beranda (*hero*), Keunggulan Layanan (*Mobil + Driver, Antar-Jemput Bandara, Support 24/7*), Tentang Kami, Testimoni, Tanya Jawab (FAQ) interaktif, animasi masuk `IntersectionObserver`, navbar *auto-hide* saat scroll, latar efek bintang dinamis, dan tombol *scroll-to-top* dengan indikator progres melingkar.
+### Menjalankan dan mengubah data di lokal
 
-### Menjalankan & Kustomisasi Secara Lokal
-
-Karena tidak membutuhkan proses build, Anda dapat langsung membuka `index.html` di browser atau menjalankan server statis lokal:
-
-```sh
-python -m http.server 8080
-```
-
-- **Daftar Mobil & Harga:** Edit array `armadaData` di `script.js` (`name`, `price`, `capacityText`, `imgDark`, `imgLight`).
-- **Nomor Tujuan WhatsApp:** Ubah variabel `nomorWA` di fungsi `pesanWhatsApp` pada `script.js` serta tautan `https://wa.me/...` di `index.html`.
+Karena berupa situs statis, buka langsung `index.html` di browser atau jalankan `python -m http.server 8080`. Untuk mengubah daftar mobil dan harga, edit array `armadaData` di `script.js`. Untuk mengganti nomor tujuan WhatsApp, ubah variabel `nomorWA` di `script.js` serta tautan `https://wa.me/...` di `index.html`.
