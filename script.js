@@ -10,7 +10,12 @@ function pesanWhatsApp(namaMobil, hargaMobil) {
     }
     
     const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
-    window.open(urlWA, '_blank');
+    window.open(urlWA, '_blank', 'noopener,noreferrer');
+}
+
+const contactWaBtn = document.getElementById('contactWaBtn');
+if (contactWaBtn) {
+    contactWaBtn.addEventListener('click', () => pesanWhatsApp('Tanya Info Umum', ''));
 }
 
 // --- 2. Logika Mobile Menu (Hamburger) ---
@@ -295,10 +300,13 @@ const searchInput = document.getElementById('searchInput');
 
 // Fungsi utama untuk mencetak kartu mobil ke HTML
 function renderArmada(data) {
-    armadaGrid.innerHTML = ''; 
+    armadaGrid.replaceChildren();
 
-    if(data.length === 0) {
-        armadaGrid.innerHTML = `<p style="color: var(--silver); text-align: center; grid-column: 1/-1; padding: 30px;">Mobil yang Anda cari tidak ditemukan.</p>`;
+    if (data.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.style.cssText = 'color: var(--silver); text-align: center; grid-column: 1/-1; padding: 30px;';
+        emptyMsg.textContent = 'Mobil yang Anda cari tidak ditemukan.';
+        armadaGrid.appendChild(emptyMsg);
         return;
     }
 
@@ -307,51 +315,77 @@ function renderArmada(data) {
     const isLightTheme = document.body.classList.contains('light-theme');
 
     data.forEach(car => {
-        let priceDisplayHTML = "";
-        let waPriceValue = "";
+        let waPriceValue = '';
+        const priceBig = document.createElement('div');
+        priceBig.className = 'price-big';
+        priceBig.style.cssText = 'display: flex; align-items: center; justify-content: center; height: 40px; margin-bottom: 25px; white-space: nowrap;';
 
         // Format Harga
-        if (typeof car.price === "number") {
-            let formattedPrice = car.price.toLocaleString('id-ID');
-            priceDisplayHTML = `Rp. ${formattedPrice} <span style="font-size: 16px; font-weight: 500; color: var(--silver); text-shadow: none; letter-spacing: 0;">/day</span>`;
+        if (typeof car.price === 'number') {
+            const formattedPrice = car.price.toLocaleString('id-ID');
+            const perDaySpan = document.createElement('span');
+            perDaySpan.style.cssText = 'font-size: 16px; font-weight: 500; color: var(--silver); text-shadow: none; letter-spacing: 0;';
+            perDaySpan.textContent = ' /day';
+            priceBig.append(document.createTextNode(`Rp. ${formattedPrice}`), perDaySpan);
             waPriceValue = formattedPrice;
         } else {
-            priceDisplayHTML = `<span style="font-size: 22px; color: var(--gold-bright); text-shadow: 0 0 10px var(--gold-glow);">${car.price}</span>`;
-            waPriceValue = "tanya harga spesial (Best Price)";
+            const bestSpan = document.createElement('span');
+            bestSpan.style.cssText = 'font-size: 22px; color: var(--gold-bright); text-shadow: 0 0 10px var(--gold-glow);';
+            bestSpan.textContent = String(car.price);
+            priceBig.appendChild(bestSpan);
+            waPriceValue = 'tanya harga spesial (Best Price)';
         }
-        
+
         // LOGIKA PEMILIHAN GAMBAR
         // Jika light theme aktif, pakai 'car.imgLight'. Jika tidak, pakai 'car.imgDark'.
         const carImageToDisplay = isLightTheme ? car.imgLight : car.imgDark;
 
-        const cardHTML = `
-            <div class="card fade-up visible">
-                <div class="card-img">
-                    <img src="${carImageToDisplay}" alt="${car.name}">
-                </div>
-                <div class="card-content">
-                    <h3 class="car-title">${car.name}</h3>
-                    
-                    <div class="price-big" style="display: flex; align-items: center; justify-content: center; height: 40px; margin-bottom: 25px; white-space: nowrap;">
-                        ${priceDisplayHTML}
-                    </div>
-                    
-                    <button class="btn-pesan" onclick="pesanWhatsApp('${car.name}', '${waPriceValue}')">
-                        <img class="wa-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA"> Pesan Sekarang
-                    </button>
+        const card = document.createElement('div');
+        card.className = 'card fade-up visible';
 
-                    <div class="detail-fitur">
-                        <h4>Detail Fitur :</h4>
-                        <ul>
-                            <li>Unit + Driver</li>
-                            <li>Kapasitas ${car.capacityText}</li>
-                            <li>Harga belum termasuk BBM, Tol, Parkir & Makan Driver</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        `;
-        armadaGrid.innerHTML += cardHTML;
+        const cardImg = document.createElement('div');
+        cardImg.className = 'card-img';
+        const imgEl = document.createElement('img');
+        imgEl.src = carImageToDisplay;
+        imgEl.alt = car.name;
+        cardImg.appendChild(imgEl);
+
+        const cardContent = document.createElement('div');
+        cardContent.className = 'card-content';
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'car-title';
+        titleEl.textContent = car.name;
+
+        const btnPesan = document.createElement('button');
+        btnPesan.type = 'button';
+        btnPesan.className = 'btn-pesan';
+        const waLogo = document.createElement('img');
+        waLogo.className = 'wa-logo';
+        waLogo.src = 'img/whatsapp.svg';
+        waLogo.alt = 'WA';
+        btnPesan.append(waLogo, document.createTextNode(' Pesan Sekarang'));
+        btnPesan.addEventListener('click', () => pesanWhatsApp(car.name, waPriceValue));
+
+        const detailFitur = document.createElement('div');
+        detailFitur.className = 'detail-fitur';
+        const detailHeading = document.createElement('h4');
+        detailHeading.textContent = 'Detail Fitur :';
+        const ul = document.createElement('ul');
+        for (const itemText of [
+            'Unit + Driver',
+            `Kapasitas ${car.capacityText}`,
+            'Harga belum termasuk BBM, Tol, Parkir & Makan Driver',
+        ]) {
+            const li = document.createElement('li');
+            li.textContent = itemText;
+            ul.appendChild(li);
+        }
+        detailFitur.append(detailHeading, ul);
+
+        cardContent.append(titleEl, priceBig, btnPesan, detailFitur);
+        card.append(cardImg, cardContent);
+        armadaGrid.appendChild(card);
     });
 }
 
